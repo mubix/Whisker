@@ -10,7 +10,7 @@ using System.Reflection;
 
 namespace Whisker
 {
-    class Program
+    public class Program
     {
         //Code taken from Rubeus
         private static DirectoryEntry GetLdapSearchRoot(string OUName, string domainController, string domain)
@@ -251,7 +251,7 @@ This tool is based on code from DSInternals by Michael Grafnetter (@MGrafnetter)
             );
         }
 
-        static void Main(string[] args)
+        public static void Main(string[] args)
         {
             try
             {
@@ -330,7 +330,7 @@ This tool is based on code from DSInternals by Michael Grafnetter (@MGrafnetter)
                     }
                     catch
                     {
-                        Console.WriteLine("[!] Could not resolve the current user's domain. Please use the --domain option to specify the Fully Qualified Domain Name (FQDN)");
+                        Console.WriteLine("[!] Could not resolve the current user's domain. Please use the /domain option to specify the Fully Qualified Domain Name (FQDN)");
                         return;
                     }
                 }
@@ -347,7 +347,7 @@ This tool is based on code from DSInternals by Michael Grafnetter (@MGrafnetter)
                     }
                     catch
                     {
-                        Console.WriteLine("[!] Could not locate the DC. Please use the --dc option to specify the DC's IP/hostname");
+                        Console.WriteLine("[!] Could not locate the DC. Please use the /dc option to specify the DC's IP/hostname");
                         return;
                     }
                 }
@@ -423,7 +423,7 @@ This tool is based on code from DSInternals by Michael Grafnetter (@MGrafnetter)
 
             Console.WriteLine("[*] Generating certificate");
             cert = GenerateSelfSignedCert(target);
-            Console.WriteLine("[*] Certificate generaged");
+            Console.WriteLine("[*] Certificate generated");
             Console.WriteLine("[*] Generating KeyCredential");
             Guid guid = Guid.NewGuid();
             keyCredential = new KeyCredential(cert, guid, targetObject.Properties["distinguishedName"][0].ToString(), DateTime.Now);
